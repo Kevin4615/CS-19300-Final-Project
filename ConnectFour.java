@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+
 public class ConnectFour {
     String[][] board = new String[6][7];
     boolean running = true;
@@ -79,7 +79,7 @@ public class ConnectFour {
         boolean won = true;
         for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 4; j++) {
-                won = board[i][j].equals(piece) && board[i][j].equals(board[i][j + 1]) && board[i][j + 1].equals(board[i][j + 2]) && board[i][j + 2].equals(board[i][j + 3]) && board[i][j + 3].equals(board[i][j]);
+                won = board[i][j].equals(piece) && board[i][j].equals(board[i][j + 1]) && board[i][j + 1].equals(board[i][j + 2]) && board[i][j + 2].equals(board[i][j + 3]);
                 if (won) {
                     return 1;
                 }
@@ -89,7 +89,27 @@ public class ConnectFour {
         //Check columns
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 7; j++) {
-                won = board[i][j].equals(piece) && board[i][j].equals(board[i + 1][j]) && board[i + 1][j].equals(board[i + 2][j]) && board[i + 2][j].equals(board[i + 3][j]) && board[i + 3][j].equals(board[i][j]);
+                won = board[i][j].equals(piece) && board[i][j].equals(board[i + 1][j]) && board[i + 1][j].equals(board[i + 2][j]) && board[i + 2][j].equals(board[i + 3][j]);
+                if (won) {
+                    return 1;
+                }
+            }
+        }
+
+        //Check upper right diagonals
+        for (int i = 5; i > 2; i--) {
+            for (int j = 0; j < 4; j++) {
+                won = board[i][j].equals(piece) && board[i][j].equals(board[i - 1][j + 1]) && board[i - 1][j + 1].equals(board[i - 2][j + 2]) && board[i - 2][j + 2].equals(board[i - 3][j + 3]);
+                if (won) {
+                    return 1;
+                }
+            }
+        }
+
+        //Check upper left diagonals
+        for (int i = 5; i > 2; i--) {
+            for (int j = 6; j > 2; j--) {
+                won = board[i][j].equals(piece) && board[i][j].equals(board[i - 1][j - 1]) && board[i - 1][j - 1].equals(board[i - 2][j - 2]) && board[i - 2][j - 2].equals(board[i - 3][j - 3]);
                 if (won) {
                     return 1;
                 }
