@@ -85,6 +85,16 @@ public class ConnectFour {
                 }
             }
         }
+
+        //Check columns
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 7; j++) {
+                won = board[i][j].equals(piece) && board[i][j].equals(board[i + 1][j]) && board[i + 1][j].equals(board[i + 2][j]) && board[i + 2][j].equals(board[i + 3][j]) && board[i + 3][j].equals(board[i][j]);
+                if (won) {
+                    return 1;
+                }
+            }
+        }
         return 0;
     }
     
