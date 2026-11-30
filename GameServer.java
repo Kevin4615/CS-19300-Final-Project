@@ -11,10 +11,20 @@ import java.io.FileInputStream;
 import java.io.ObjectInputStream;
 
 public class GameServer {
+    private static int RESPONSE_TIMEOUT_MS = 30000;
     static int port;
     public static void main(String[] args) {
         try {
-            if (args.length < 1) {
+            if (args.length == 2 && args[0].equals("MoveTime")) {
+                try {
+                    RESPONSE_TIMEOUT_MS = Integer.parseInt(args[1]);
+                    return;
+                } catch (NumberFormatException ne) {
+                    System.out.println("Invalid");
+                    return;
+                }
+            }
+            if (args.length != 1) {
                 System.out.println("Enter a valid port number");
                 return;
             }
@@ -35,6 +45,8 @@ public class GameServer {
                 ObjectOutputStream out2 = new ObjectOutputStream(client2.getOutputStream());
                 ObjectInputStream in2 = new ObjectInputStream(client2.getInputStream());
             ) {
+                client1.setSoTimeout(RESPONSE_TIMEOUT_MS);
+                client2.setSoTimeout(RESPONSE_TIMEOUT_MS);
                 System.out.println("Both Players Connected");
                 out1.flush();
                 out2.flush();
@@ -54,10 +66,18 @@ public class GameServer {
                     if (game.turn % 2 == 0) {
                         send(out1, 1, "Player 1 (X) - Choose a column:\n");
                         p = (Packet)in1.readObject();
+                        if (p == null) {
+                            send(out2, -1, "Player 2 Disconnected");
+                            return;
+                        }
                         piece = "X";
                     } else {
                         send(out2, 1, "Player 2 (O) - Choose a column:\n");
                         p = (Packet)in2.readObject();
+                        if (p == null) {
+                            send(out1, -1, "Player 1 Disconnected");
+                            return;
+                        }
                         piece = "O";
                     }
                     try {
