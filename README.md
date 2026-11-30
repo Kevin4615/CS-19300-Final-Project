@@ -10,7 +10,7 @@ Can't play without buying the physical game.
 
 ## How It Works
 
-Uses threads to have one machine create the server and join as a client. Another machine can then join the server. Each client will wait on the other to make a move. Win conditions are checked every turn and a draw happens when there are no more moves available.
+One machine creates the server and join as a client. Another machine can then join the server. Each client will wait on the other to make a move. Win conditions are checked every turn and a draw happens when there are no more moves available.
 
 ![System diagram](docs/SystemDiagram.png)
 
@@ -29,8 +29,7 @@ cd CS-19300-Final-Project
 ```
 
 ## Usage
-
-How to actually run the thing, with examples.
+Video Walkthrough: https://www.youtube.com/watch?v=zZderxFz5v8
 
 ```java
 java GameServer.java (Port number)
