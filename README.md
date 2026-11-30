@@ -1,7 +1,7 @@
 # CS-19300-Final-Project
-# Project Name
+# Multiplayer Connect Four
 
-Multiplayer Connect Four across different machines
+Multiplayer Connect Four across two different machines
 
 ## The Problem
 
