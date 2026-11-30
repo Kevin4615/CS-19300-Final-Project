@@ -53,6 +53,9 @@ public class GameServer {
                 send(out1, 0, "You are Player 1(X)");
                 send(out2, 0, "You are Player 2(O)");
 
+                send(out1, 10, Integer.toString(RESPONSE_TIMEOUT_MS));
+                send(out2, 10, Integer.toString(RESPONSE_TIMEOUT_MS));
+
 
                 ConnectFour game = new ConnectFour();
                 send(out1, 2, game.board);
