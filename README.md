@@ -17,16 +17,15 @@ Uses threads to have one machine create the server and join as a client. Another
 ## Tech Stack
 
 - **Language:**  Java
-- **Libraries:** Scanner, BufferedReader, PrintWriter
-- **External tools:** None
+- **Libraries:** java.net.ServerSocket, java.net.Socket, java.net.SocketTimeoutException, java.io.IOException, java.io.ObjectOutputStream, java.io.ObjectInputStream;
+- **External tools:** VSCode
 
 ## Setup
 
 
-
 ```java
-git clone https://github.com/you/my-project
-cd my-project
+git clone https://github.com/Kevin4615/CS-19300-Final-Project
+cd CS-19300-Final-Project
 ```
 
 ## Usage
@@ -34,21 +33,15 @@ cd my-project
 How to actually run the thing, with examples.
 
 ```java
-javac Connect4Server.java
-java Connect4Server.java
-javac Connect4Client.java
-java Connect4Client.java (IP Address) (Port number)
+java GameServer.java (Port number)
+java GameClient.java (IP Address) (Port number)
 // On another machine
-javac Connect4Client
-java Connect4Client (IP Address) (Port number)
+java GameClient.java (IP Address) (Port number)
 ```
 
 ## Roadmap
 
-Features you haven't built yet but plan to (pull these from your
-"Schedule" quadrant in the Eisenhower Matrix).
-
-- [ ] Create server and clients
+- [x] Create server and clients
 - [ ] Add move history
 - [ ] Add draw and move undo proposals
 
