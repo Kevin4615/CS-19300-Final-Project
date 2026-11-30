@@ -3,12 +3,15 @@ public class ConnectFour {
     String[][] board = new String[6][7];
     boolean running = true;
     int turn = 0; // player 1 = even, player 2 = odd;
-    public void main() {
+
+    public ConnectFour() {
         for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 7; j++) {
                 board[i][j] = "*";
             }
         }
+    }
+    public void main() {
         
         printBoard();
         while (running) {
@@ -61,6 +64,8 @@ public class ConnectFour {
                 break;
             } else if (checkDraw()) {
                 IO.println("It's a Draw");
+                running = false;
+                break;
             }
         }
     }
