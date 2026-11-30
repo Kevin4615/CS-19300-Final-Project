@@ -6,7 +6,7 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 
 public class GameServer {
-    int static port;
+    static int port;
     public static void main(String[] args) {
         if (args.length < 1) {
             System.out.println("Enter a valid port number");
