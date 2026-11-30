@@ -1,5 +1,6 @@
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.SocketTimeoutException;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.io.ObjectInputStream;
@@ -9,26 +10,34 @@ public class GameServer {
     static int port;
     public static void main(String[] args) {
         try {
-            if (args.length == 2 && args[0].equals("MoveTime")) {
+            // Give option to change move time
+            if (args.length == 2) {
                 try {
                     RESPONSE_TIMEOUT_MS = Integer.parseInt(args[1]);
-                    return;
                 } catch (NumberFormatException ne) {
                     System.out.println("Invalid");
                     return;
                 }
-            }
-            if (args.length != 1) {
-                System.out.println("Enter a valid port number");
+                try {
+                    port = Integer.parseInt(args[0]);
+                } catch (NumberFormatException ne) {
+                    System.out.println(args[0]);
+                    System.out.println("Enter a valid port number");
+                    return;
+                }
+            } else if (args.length == 1) {
+                try {
+                    port = Integer.parseInt(args[0]);
+                } catch (NumberFormatException ne) {
+                    System.out.println(args[0]);
+                    System.out.println("Enter a valid port number");
+                    return;
+                }
+            } else {
+                System.out.println("Not Valid Inputs");
                 return;
             }
-            try {
-                port = Integer.parseInt(args[0]);
-            } catch (NumberFormatException ne) {
-                System.out.println(args[0]);
-                System.out.println("Enter a valid port number");
-                return;
-            }
+            // Start the server
             try (
                 ServerSocket server = new ServerSocket(port);
                 Socket client1 = server.accept();
@@ -44,7 +53,6 @@ public class GameServer {
                 System.out.println("Both Players Connected");
                 out1.flush();
                 out2.flush();
-                
                 
 
                 send(out1, 10, Integer.toString(RESPONSE_TIMEOUT_MS));
@@ -63,21 +71,34 @@ public class GameServer {
                     Packet p = null;
                     if (game.turn % 2 == 0) {
                         send(out1, 1, "Player 1 (X) - Choose a column:\n");
-                        p = (Packet)in1.readObject();
-                        if (p == null) {
-                            send(out2, -1, "Player 2 Disconnected");
+                        // Check Disconnections
+                        try {
+                            p = (Packet)in1.readObject();
+                            if (p == null) {
+                                System.out.println("Player 1 Disconnected");
+                            }
+                        } catch (SocketTimeoutException se) {
+                            send(out2, -1, "Player 1 Disconnected");
+                            System.out.println("Player 1 Disconnected");
                             return;
                         }
                         piece = "X";
                     } else {
                         send(out2, 1, "Player 2 (O) - Choose a column:\n");
-                        p = (Packet)in2.readObject();
-                        if (p == null) {
-                            send(out1, -1, "Player 1 Disconnected");
+                        // Check Disconnections
+                        try {
+                            p = (Packet)in2.readObject();
+                            if (p == null) {
+                                System.out.println("Player 2 Disconnected");
+                            }
+                        } catch (SocketTimeoutException se) {
+                            send(out1, -1, "Player 2 Disconnected");
+                            System.out.println("Player 2 Disconnected");
                             return;
                         }
                         piece = "O";
                     }
+                    // Attempt to see if the chosen column is valid
                     try {
                         choice = Integer.parseInt(p.message);
                     } catch (NumberFormatException e) {
@@ -96,6 +117,7 @@ public class GameServer {
                         }
                         continue;
                     }
+                    // Check if the column is empty
                     for (int i = 5; i >= 0; i--) {
                         if (game.board[i][choice - 1].equals("*")) {
                             game.board[i][choice - 1] = piece;
@@ -108,6 +130,8 @@ public class GameServer {
                         IO.println("Invalid Column");
                         continue;
                     }
+                    
+                    //Send the boards to the players and/or win and lose messages
                     send(out1, 2, game.board);
                     send(out2, 2, game.board);
                     int won = game.checkWin(piece);
@@ -133,7 +157,7 @@ public class GameServer {
                 System.err.println("Server error: " + e.getMessage());
             }
         } catch (Exception ee) {
-
+            System.out.println("Something went wrong");
         }
     }
 
