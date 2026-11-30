@@ -1,13 +1,7 @@
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.io.IOException;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
-import java.io.Serializable;
-import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
-import java.io.FileInputStream;
 import java.io.ObjectInputStream;
 
 public class GameServer {
@@ -50,8 +44,8 @@ public class GameServer {
                 System.out.println("Both Players Connected");
                 out1.flush();
                 out2.flush();
-                send(out1, 0, "You are Player 1(X)");
-                send(out2, 0, "You are Player 2(O)");
+                
+                
 
                 send(out1, 10, Integer.toString(RESPONSE_TIMEOUT_MS));
                 send(out2, 10, Integer.toString(RESPONSE_TIMEOUT_MS));
@@ -59,9 +53,10 @@ public class GameServer {
 
                 ConnectFour game = new ConnectFour();
                 send(out1, 2, game.board);
-                send(out2, 2, game.board);
+
+                send(out1, 0, "You are Player 1(X)\n");
+                send(out2, 0, "You are Player 2(O)\n");
                 while(game.running) {
-                    String input = "";
                     String piece = "";
                     int choice = 0; // Column choice
                     boolean valid = false; // Whether a piece was placed
